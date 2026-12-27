@@ -1,0 +1,37 @@
+{
+  // Deno 项目配置:faas/ —— 注册中心(服务注册/发现)HTTP 服务
+  // 注意:本目录使用 Deno 工具链,不放 package.json、不进 pnpm workspace
+  // 文档:https://docs.deno.com/runtime/manual/getting_started/configuration_file
+
+  // 常用命令:deno task dev / start / check / lint / fmt / fmt:check
+  "tasks": {
+    // 开发:监听文件变更自动重启(--allow-env 留给后续的端口/密钥等环境变量配置)
+    "dev": "deno run --watch --allow-net --allow-env src/main.ts",
+    // 生产运行
+    "start": "deno run --allow-net --allow-env src/main.ts",
+    // 类型检查(等价于 tsc --noEmit)
+    "check": "deno check src/main.ts",
+    // 静态检查
+    "lint": "deno lint",
+    // 格式化 / 仅检查格式不改写(CI 用)
+    "fmt": "deno fmt",
+    "fmt:check": "deno fmt --check"
+  },
+
+  // 格式化风格与根目录 .prettierrc 保持一致,避免 deno fmt 与 Prettier 互相打架
+  "fmt": {
+    "lineWidth": 100,
+    "indentWidth": 2,
+    "useTabs": false,
+    "singleQuote": true,
+    "semiColons": true
+  },
+
+  // lint 只看源码目录
+  "lint": {
+    "include": ["src/"]
+  },
+
+  // 构建产物与依赖目录,不参与检查/格式化
+  "exclude": ["dist/", "node_modules/"]
+}

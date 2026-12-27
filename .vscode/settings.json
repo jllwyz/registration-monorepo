@@ -24,5 +24,16 @@
   // 默认格式化器:使用 Prettier 扩展(需在 VS Code 中安装 esbenp.prettier-vscode)
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   // 保存时自动格式化(注意:自动保存触发的保存同样会执行格式化)
-  "editor.formatOnSave": true
+  "editor.formatOnSave": true,
+
+  // Deno:仅在 faas/ 目录启用 Deno 语言服务,其余目录保持内置 TS/ESLint/Prettier 工具链
+  "deno.enable": true,
+  // 限定 Deno 只接管 faas/,避免与根 tsconfig、ESLint 抢同一批文件
+  "deno.enablePaths": ["faas"],
+  // 启用 deno lint 规则提示
+  "deno.lint": true,
+  // Deno 文件用 Deno 扩展格式化(deno fmt,风格已在 faas/deno.json 中对齐 .prettierrc)
+  "[deno-ts]": {
+    "editor.defaultFormatter": "denoland.vscode-deno"
+  }
 }
