@@ -1,0 +1,24 @@
+# Prettier 格式化配置 —— 与 tsconfig/ESLint 保持一致的代码风格基线
+# 选项文档:https://prettier.io/docs/options
+# 语法说明:无扩展名的 .prettierrc 由 cosmiconfig 以 YAML 解析,# 开头为注释
+
+# 每行最大字符数,超出则换行。100 是 TS/Vue 社区的常见折中(默认 80 对现代宽屏偏窄)
+printWidth: 100
+
+# 缩进宽度:2 空格,与 package.json / tsconfig.json 的现有风格一致
+tabWidth: 2
+
+# 使用空格缩进,而不是 Tab
+useTabs: false
+
+# 语句末尾保留分号(Prettier 默认值;显式写出便于团队风格一目了然)
+semi: true
+
+# 字符串使用单引号(默认是双引号;JS/TS 社区更常用单引号)
+singleQuote: true
+
+# 多行结构的最后一个元素后补逗号,让 git diff 更干净(默认 "all",可选 "es5"/"none")
+trailingComma: all
+
+# 换行符统一为 LF,避免跨平台(macOS/Windows)协作时整文件被标记为改动
+endOfLine: lf

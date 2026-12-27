@@ -1,0 +1,18 @@
+# Prettier 忽略清单(gitignore 语法,# 开头为注释)
+# 作用:prettier --write . 扫描文件时跳过以下路径
+
+# 依赖目录(Prettier 默认已忽略 node_modules,此处显式声明便于阅读维护)
+node_modules/
+
+# 锁文件:由 pnpm 管理生成,格式化会破坏其结构
+pnpm-lock.yaml
+
+# 构建产物与测试覆盖率报告(对应将来 bass/ web/ 等子包的输出目录)
+dist/
+coverage/
+
+# 生成的类型声明文件(如果之后有手写的 *.d.ts,删掉此行即可)
+*.d.ts
+
+# 压缩产物,无格式化意义
+*.min.js

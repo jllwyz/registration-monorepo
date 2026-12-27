@@ -14,5 +14,15 @@
   // 保存时自动执行 eslint --fix(不需要自动修复可删掉此段)
   // "editor.codeActionsOnSave": {
   //   "source.fixAll.eslint": "explicit"
-  // }
+  // },
+
+  // 文件自动保存:停止输入 1 秒后自动保存(如想在编辑器失焦时才保存,可改为 "onFocusChange")
+  "files.autoSave": "afterDelay",
+  // 自动保存的延迟毫秒数(仅 afterDelay 模式生效)
+  "files.autoSaveDelay": 1000,
+
+  // 默认格式化器:使用 Prettier 扩展(需在 VS Code 中安装 esbenp.prettier-vscode)
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  // 保存时自动格式化(注意:自动保存触发的保存同样会执行格式化)
+  "editor.formatOnSave": true
 }
