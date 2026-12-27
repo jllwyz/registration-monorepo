@@ -2,7 +2,7 @@ packages:
   - 'packages/**'
   - 'scripts/**'
   - 'faas/**'
-  - 'bass/**'
+  - 'baas/**'
   - 'web/**'
   # 不包括在test文件夹下的package
   - '! **/test/**'
