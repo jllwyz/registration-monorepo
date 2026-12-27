@@ -1,0 +1,11 @@
+{
+  // 类型收束包:只承载声明、做类型检查,不需要编译产物
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    // 全局收束常用 declare global 写法,把根配置的强制模块化放宽
+    "moduleDetection": "auto"
+    // 需要 Node 类型时打开(同时要在本包装 @types/node):
+    // "types": ["node"]
+  },
+  "include": ["src/**/*.ts", "src/**/*.d.ts"]
+}
