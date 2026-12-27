@@ -5,7 +5,7 @@ import pluginVue from "eslint-plugin-vue";
 import { defineConfig } from "eslint/config";
 
 export default defineConfig([
-  { ignores: ["**/dist/**", "**/coverage/**", "**/*.d.ts"] }, // ← 全局忽略(只含 ignores 键)
+  { ignores: ["**/dist/**", "**/coverage/**", "**/*.d.ts", "faas/**"] }, // ← 全局忽略(只含 ignores 键);faas/ 归 deno lint 管
   { files: ["**/*.{js,mjs,cjs,ts,mts,cts,vue}"], plugins: { js }, extends: ["js/recommended"], languageOptions: { globals: globals.browser } },
   tseslint.configs.recommended,
   { files: ["**/*.{js,mjs,cjs,ts,mts,cts,vue}"], extends: [pluginVue.configs["flat/essential"]] },

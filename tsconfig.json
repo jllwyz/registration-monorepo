@@ -41,5 +41,7 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-  }
+  },
+  // faas/ 是 Deno 项目(由 deno check 负责检查),不进根 TS 项目;**/dist 为构建产物
+  "exclude": ["faas", "**/dist/**"]
 }
