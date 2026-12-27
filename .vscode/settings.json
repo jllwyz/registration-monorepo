@@ -1,0 +1,18 @@
+{
+  // 使用扁平配置(对应项目根目录的 eslint.config.ts)
+  "eslint.useFlatConfig": true,
+
+  // pnpm monorepo:按每个文件就近的 package.json / eslint.config.ts 决定 ESLint 工作目录
+  "eslint.workingDirectories": [{ "mode": "auto" }],
+
+  // 需要 ESLint 服务校验的语言(与 eslint.config.ts 中 files 的扩展名保持一致)
+  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact", "vue"],
+
+  // 使用 pnpm 解析并运行 ESLint
+  "eslint.packageManager": "pnpm",
+
+  // 保存时自动执行 eslint --fix(不需要自动修复可删掉此段)
+  // "editor.codeActionsOnSave": {
+  //   "source.fixAll.eslint": "explicit"
+  // }
+}
