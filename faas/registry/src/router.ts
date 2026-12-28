@@ -14,7 +14,8 @@ export async function start() {
     .post('/v1/registry', Registry.postHandler)
     .delete('/v1/registry', Registry.deleteHandler)
     .get('/', (ctx) => ctx.response.redirect('./index.html'))
-    .get('/index.html', (ctx) => sendLandingPage(ctx));
+    .get('/index.html', (ctx) => sendLandingPage(ctx))
+    .get('/register@0.1.0/mod.ts', (ctx) => sendPkgRegister(ctx, 'register@0.1.0/mod.ts'));
 
   const app = new Application();
   app.use(router.routes());
@@ -26,4 +27,9 @@ export async function start() {
 async function sendLandingPage(ctx: Context) {
   ctx.response.body = await Deno.readFile('./public/index.html');
   ctx.response.headers.set('Content-Type', 'text/html');
+}
+
+async function sendPkgRegister(ctx: Context, pkgPath: string) {
+  ctx.response.body = await Deno.readFile(`./shared/${pkgPath}`);
+  ctx.response.headers.set('Content-Type', 'application/typescript;charset=utf-8');
 }

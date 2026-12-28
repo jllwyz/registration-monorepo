@@ -2,6 +2,7 @@
   "version": "5",
   "specifiers": {
     "jsr:@oak/commons@1": "1.0.2",
+    "jsr:@oak/oak@17.2.2": "17.2.2",
     "jsr:@oak/oak@^17.2.2": "17.2.2",
     "jsr:@std/assert@1": "1.0.19",
     "jsr:@std/bytes@1": "1.0.6",
@@ -117,13 +118,17 @@
       "integrity": "sha512-Yhpw4T9C6hPpgPeA28us07OJeqZ5EzQTkbfwuhsUg0c237RomFoETJgmp2sa3F/41gfLE6G5cqcYwznmeEeOlQ=="
     }
   },
+  "remote": {
+    "http://localhost:7001/register@0.1.0/mod.ts": "fc64fd62f5c22572be18e7d83199d3e6348a24281acc026e66caf7a204c0d7d3"
+  },
   "workspace": {
     "dependencies": [
       "jsr:@oak/oak@^17.2.2",
       "jsr:@std/assert@1",
       "jsr:@std/collections@^1.4.0",
       "jsr:@std/fmt@^1.0.10",
-      "jsr:@std/http@^1.1.4"
+      "jsr:@std/http@^1.1.4",
+      "jsr:@std/path@^1.1.6"
     ]
   }
 }

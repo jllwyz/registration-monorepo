@@ -19,6 +19,11 @@ async function checkAccess() {
     printError(`对 ./public 没有读权限`);
     Deno.exit(1);
   }
+
+  if ((await Deno.permissions.query({ name: 'read', path: './shared' })).state !== 'granted') {
+    printError(`对 ./shared 没有读权限`);
+    Deno.exit(1);
+  }
 }
 
 await checkAccess();
