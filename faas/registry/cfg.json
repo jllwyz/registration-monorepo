@@ -1,3 +1,15 @@
 {
-    "serverPort": 9001
+    "serverPort": 9000,
+    "portCfg": {
+        "start": 8000,
+        "end": 9000,
+        "excludes": [
+            8000,
+            8001,
+            8002,
+            8003,
+            8888,
+            9000
+        ]
+    }
 }
