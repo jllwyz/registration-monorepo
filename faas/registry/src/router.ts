@@ -22,8 +22,8 @@ export async function start() {
   const app = new Application();
   app.use(router.routes());
   app.use(router.allowedMethods());
-  console.log(`注册服务器运行在 http://localhost:${cfg.serverPort}`);
-  await app.listen(`localhost:${cfg.serverPort}`);
+  console.log(`注册服务器运行在 http://127.0.0.1:${cfg.serverPort}`);
+  await app.listen(`127.0.0.1:${cfg.serverPort}`);
 }
 
 async function sendLandingPage(ctx: Context) {
