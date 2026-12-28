@@ -29,7 +29,7 @@
 
   // lint 只看源码目录
   "lint": {
-    "include": ["src/"]
+    "include": ["src/", "chapter3/", "registry/"]
   },
 
   // 构建产物与依赖目录,不参与检查/格式化
