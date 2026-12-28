@@ -2,12 +2,17 @@ import { Application, Router } from '@oak/oak';
 import cfg from '../cfg.json' with { type: 'json' };
 import * as HealthCheck from './healthcheck/mod.ts';
 import * as DBHandle from './db/mod.ts';
+import * as Registry from './registry/mod.ts';
+
 export async function start() {
   const router = new Router();
 
-  // 为 /v1/healthcheck 路径指定getHandler函数。
-  router.get('/v1/healthcheck', HealthCheck.getHandler);
-  router.get('/debug/db', DBHandle.getHandler);
+  router
+    .get('/v1/healthcheck', HealthCheck.getHandler)
+    .get('/debug/db', DBHandle.getHandler)
+    .get('/v1/registry', Registry.getHandler)
+    .post('/v1/registry', Registry.postHandler)
+    .delete('/v1/registry', Registry.deleteHandler);
 
   const app = new Application();
   app.use(router.routes());
