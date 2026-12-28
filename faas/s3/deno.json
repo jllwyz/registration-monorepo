@@ -1,0 +1,13 @@
+{
+  "tasks": {
+    "start": "deno run --allow-write=./log,./store --allow-read=./log,./store --allow-net ./main.ts"
+  },
+  "imports": {
+    "@oak/oak": "jsr:@oak/oak@^17.2.2",
+    "@std/assert": "jsr:@std/assert@1",
+    "@std/http": "jsr:@std/http@^1.1.4",
+    "@std/log": "jsr:@std/log@^0.224.14",
+    "@std/path": "jsr:@std/path@^1.1.6",
+    "@std/streams": "jsr:@std/streams@^1.2.0"
+  }
+}
