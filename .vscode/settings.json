@@ -1,35 +1,64 @@
 {
+  "[python]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true
+  },
+  "[javascript]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+  "[typescript]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+  "[go]": {
+    "editor.insertSpaces": false,
+    "editor.tabSize": 4
+  },
+  "[html]": {
+    "editor.tabSize": 2
+  },
   // 使用扁平配置(对应项目根目录的 eslint.config.ts)
   "eslint.useFlatConfig": true,
-
   // pnpm monorepo:按每个文件就近的 package.json / eslint.config.ts 决定 ESLint 工作目录
-  "eslint.workingDirectories": [{ "mode": "auto" }],
-
+  "eslint.workingDirectories": [
+    {
+      "mode": "auto"
+    }
+  ],
   // 需要 ESLint 服务校验的语言(与 eslint.config.ts 中 files 的扩展名保持一致)
-  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact", "vue"],
-
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+    "vue"
+  ],
   // 使用 pnpm 解析并运行 ESLint
   "eslint.packageManager": "pnpm",
-
   // 保存时自动执行 eslint --fix(不需要自动修复可删掉此段)
   // "editor.codeActionsOnSave": {
   //   "source.fixAll.eslint": "explicit"
   // },
-
   // 文件自动保存:停止输入 1 秒后自动保存(如想在编辑器失焦时才保存,可改为 "onFocusChange")
   "files.autoSave": "afterDelay",
   // 自动保存的延迟毫秒数(仅 afterDelay 模式生效)
   "files.autoSaveDelay": 1000,
-
   // 默认格式化器:使用 Prettier 扩展(需在 VS Code 中安装 esbenp.prettier-vscode)
   "editor.defaultFormatter": "esbenp.prettier-vscode",
-  // 保存时自动格式化(注意:自动保存触发的保存同样会执行格式化)
+  // 保存时自动格式化
   "editor.formatOnSave": true,
-
+  // 自动保存(afterDelay)也会执行格式化——formatOnSave 只对手动 Cmd+S 生效,不覆盖自动保存
+  "editor.formatOnAutoSave": true,
+  // 保存时始终补上文件末尾换行(与 Prettier 的 EOF 换行规则一致,避免 --check 报 EOF 差异)
+  "files.insertFinalNewline": true,
+  "editor.formatOnSaveMode": "file",
   // Deno:仅在 faas/ 目录启用 Deno 语言服务,其余目录保持内置 TS/ESLint/Prettier 工具链
   "deno.enable": true,
   // 限定 Deno 只接管 faas/,避免与根 tsconfig、ESLint 抢同一批文件
-  "deno.enablePaths": ["faas"],
+  "deno.enablePaths": [
+    "faas"
+  ],
   // 启用 deno lint 规则提示
   "deno.lint": true,
   // Deno 文件用 Deno 扩展格式化(deno fmt,风格已在 faas/deno.json 中对齐 .prettierrc)

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>注册中心管理页面</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: #f0f2f5;
+      color: #1f2937;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h1 { font-size: 18px; font-weight: 600; }
+    header h1 .badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #2563eb;
+      background: #dbeafe;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+
+    .toolbar { display: flex; gap: 8px; }
+
+    button {
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #374151;
+      padding: 7px 14px;
+      font-size: 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { background: #f9fafb; border-color: #9ca3af; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+    button.primary:hover { background: #1d4ed8; }
+
+    main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+
+    .status-bar {
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+    }
+    .status-bar.show { display: block; }
+    .status-bar.info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .status-bar.error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .status-bar.success { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      transition: box-shadow 0.15s;
+    }
+    .card:hover { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
+
+    .card .info { flex: 1; min-width: 0; }
+    .card .file-path {
+      font-size: 15px;
+      font-weight: 600;
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+    .card .meta {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .card .tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: #4b5563;
+    }
+    .card .tag.port { background: #ecfdf5; color: #047857; }
+    .card .tag.target {
+      background: #f5f3ff;
+      color: #6d28d9;
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+    .card .paths {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .card .path-item {
+      padding: 2px 8px;
+      font-size: 12px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-radius: 4px;
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+
+    .card button.delete {
+      flex-shrink: 0;
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+    .card button.delete:hover { background: #fef2f2; border-color: #f87171; }
+
+    .empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: #9ca3af;
+      font-size: 14px;
+      background: #fff;
+      border: 1px dashed #d1d5db;
+      border-radius: 10px;
+    }
+
+    #db-status {
+      display: none;
+      background: #1f2937;
+      color: #e5e7eb;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 400px;
+      overflow: auto;
+    }
+    #db-status.show { display: block; }
+    #db-status .db-title {
+      color: #93c5fd;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-family: inherit;
+    }
+
+    section h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #6b7280;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>注册中心管理页面<span class="badge" id="count">0 个注册项</span></h1>
+    <div class="toolbar">
+      <button class="primary" id="btn-refresh">刷新列表</button>
+      <button id="btn-db">查看 DB 状态</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="status-bar" id="status-bar"></div>
+
+    <div id="db-status"><div class="db-title">localStorage 状态 (GET /debug/db)</div><div id="db-status-body"></div></div>
+
+    <section>
+      <h2>已注册接口</h2>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <script>
+    'use strict';
+
+    // ---------- 工具函数 ----------
+
+    // 简易 HTML 转义，避免注册内容注入
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let statusTimer = null;
+    function showStatus(message, type) {
+      const bar = document.getElementById('status-bar');
+      bar.textContent = message;
+      bar.className = 'status-bar show ' + (type || 'info');
+      clearTimeout(statusTimer);
+      if (type === 'success') {
+        statusTimer = setTimeout(() => { bar.className = 'status-bar'; }, 3000);
+      }
+    }
+
+    // ---------- 核心功能 ----------
+
+    // 1. render: 根据注册表列表渲染带样式的列表，每个注册项附带删除按钮
+    function render(registryList) {
+      const listEl = document.getElementById('list');
+      document.getElementById('count').textContent = (registryList ? registryList.length : 0) + ' 个注册项';
+
+      if (!registryList || registryList.length === 0) {
+        listEl.innerHTML = '<div class="empty">暂无已注册的接口</div>';
+        return;
+      }
+
+      listEl.innerHTML = registryList.map((item) => {
+        const paths = (item.path || [])
+          .map((p) => '<span class="path-item">' + escapeHtml(p) + '</span>')
+          .join('');
+        return (
+          '<div class="card">' +
+            '<div class="info">' +
+              '<div class="file-path">' + escapeHtml(item.filePath) + '</div>' +
+              '<div class="meta">' +
+                '<span class="tag port">端口 ' + escapeHtml(item.port) + '</span>' +
+                '<span class="tag target">' + escapeHtml(item.targetUrl) + '</span>' +
+              '</div>' +
+              '<div class="paths">' + paths + '</div>' +
+            '</div>' +
+            '<button class="delete" data-file-path="' + escapeHtml(item.filePath) + '">删除</button>' +
+          '</div>'
+        );
+      }).join('');
+
+      // 事件委托：绑定删除按钮
+      listEl.querySelectorAll('button.delete').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filePath = btn.getAttribute('data-file-path');
+          if (confirm('确认删除注册项 "' + filePath + '" 吗？')) {
+            deleteRegistry(filePath);
+          }
+        });
+      });
+    }
+
+    // 2. getRegistry: 获取已注册的接口信息 GET /v1/registry
+    async function getRegistry() {
+      try {
+        const res = await fetch('/v1/registry');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        render(data.registry || []);
+      } catch (e) {
+        showStatus('获取注册列表失败: ' + e.message, 'error');
+      }
+    }
+
+    // 3. deleteRegistry: 删除注册的地址 DELETE /v1/registry
+    async function deleteRegistry(filePath) {
+      try {
+        const res = await fetch('/v1/registry', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ filePath: filePath }),
+        });
+        if (!res.ok) {
+          let msg = 'HTTP ' + res.status;
+          try {
+            const err = await res.json();
+            if (err && err.errMsg) msg = err.errMsg;
+          } catch (_) { /* 响应体不是 JSON 时忽略 */ }
+          throw new Error(msg);
+        }
+        showStatus('删除成功: ' + filePath, 'success');
+        getRegistry();
+      } catch (e) {
+        showStatus('删除失败: ' + e.message, 'error');
+      }
+    }
+
+    // 4. getDBStatus: 获取当前 localStorage 情况 GET /debug/db
+    async function getDBStatus() {
+      const box = document.getElementById('db-status');
+      const body = document.getElementById('db-status-body');
+      try {
+        const res = await fetch('/debug/db');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        body.textContent = JSON.stringify(data.db, null, 2);
+        box.classList.add('show');
+      } catch (e) {
+        body.textContent = '获取失败: ' + e.message;
+        box.classList.add('show');
+        showStatus('获取 DB 状态失败: ' + e.message, 'error');
+      }
+    }
+
+    // ---------- 事件绑定 ----------
+    document.getElementById('btn-refresh').addEventListener('click', getRegistry);
+    document.getElementById('btn-db').addEventListener('click', getDBStatus);
+
+    // 首次加载
+    getRegistry();
+  </script>
+</body>
+</html>

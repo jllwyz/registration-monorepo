@@ -25,5 +25,5 @@ export async function start() {
 
 async function sendLandingPage(ctx: Context) {
   ctx.response.body = await Deno.readFile('./public/index.html');
-  ctx.response.headers.set('Context-Type', 'text/html');
+  ctx.response.headers.set('Content-Type', 'text/html');
 }
