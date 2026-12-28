@@ -3,6 +3,7 @@ import cfg from '../cfg.json' with { type: 'json' };
 import * as HealthCheck from './healthcheck/mod.ts';
 import * as DBHandle from './db/mod.ts';
 import * as Registry from './registry/mod.ts';
+import { redirect } from './redirect/mod.ts';
 
 export async function start() {
   const router = new Router();
@@ -15,7 +16,8 @@ export async function start() {
     .delete('/v1/registry', Registry.deleteHandler)
     .get('/', (ctx) => ctx.response.redirect('./index.html'))
     .get('/index.html', (ctx) => sendLandingPage(ctx))
-    .get('/register@0.1.0/mod.ts', (ctx) => sendPkgRegister(ctx, 'register@0.1.0/mod.ts'));
+    .get('/register@0.1.0/mod.ts', (ctx) => sendPkgRegister(ctx, 'register@0.1.0/mod.ts'))
+    .all('/api/(.*)', (ctx) => redirect(ctx));
 
   const app = new Application();
   app.use(router.routes());
