@@ -1,0 +1,12 @@
+{
+  "tasks": {
+    "start": "export TIMER_ADMIN=timeradmin && export TIMER_ADMIN_PASSWORD=zjl123456 && deno run --allow-import --allow-env --allow-read --allow-write --allow-net main.ts"
+  },
+  "imports": {
+    "@oak/oak": "jsr:@oak/oak@^17.2.2",
+    "@std/fs": "jsr:@std/fs@^1.0.24",
+    "@std/log": "jsr:@std/log@^0.224.14",
+    "@std/path": "jsr:@std/path@^1.1.6",
+    "@zod/zod": "jsr:@zod/zod@^4.6.7"
+  }
+}
