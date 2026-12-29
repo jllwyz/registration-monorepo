@@ -18,6 +18,9 @@
   "[html]": {
     "editor.tabSize": 2
   },
+  "[json]": {
+    "editor.tabSize": 2
+  },
   // 使用扁平配置(对应项目根目录的 eslint.config.ts)
   "eslint.useFlatConfig": true,
   // pnpm monorepo:按每个文件就近的 package.json / eslint.config.ts 决定 ESLint 工作目录
