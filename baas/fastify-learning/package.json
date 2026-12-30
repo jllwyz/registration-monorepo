@@ -12,7 +12,9 @@
     "start:06": "tsx src/06-json-schema-type-tool/main.ts",
     "test:07": "vitest src/07-test/test",
     "start:08": "tsx src/08-jwt/main.ts",
-    "test:08": "vitest src/08-jwt/test"
+    "test:08": "vitest src/08-jwt/test",
+    "start:09": "tsx src/09-env/main.ts",
+    "test:09": "vitest src/09-env/test"
   },
   "keywords": [],
   "author": "",
@@ -24,6 +26,7 @@
   },
   "dependencies": {
     "@fastify/jwt": "^10.2.10",
+    "env-schema": "^8.0.2",
     "http-errors": "^2.0.1"
   }
 }
