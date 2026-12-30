@@ -8,7 +8,8 @@
     "start:02": "tsx src/02-plugin/main.ts",
     "start:03": "tsx src/03-scope/main.ts",
     "start:04": "tsx src/04-log/main.ts",
-    "start:05": "tsx src/05-json-schema/main.ts"
+    "start:05": "tsx src/05-json-schema/main.ts",
+    "start:06": "tsx src/06-json-schema-type-tool/main.ts"
   },
   "keywords": [],
   "author": "",
