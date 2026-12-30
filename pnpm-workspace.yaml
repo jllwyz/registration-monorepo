@@ -9,4 +9,4 @@ packages:
   - '! **/tests/**'
   - '! **/dist/**'
 allowBuilds:
-  esbuild: true
+  esbuild: false
