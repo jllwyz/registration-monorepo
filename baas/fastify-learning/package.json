@@ -17,6 +17,11 @@
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "@types/http-errors": "^2.0.5",
     "@types/node": "^26.6.12"
+  },
+  "dependencies": {
+    "@fastify/jwt": "^10.2.10",
+    "http-errors": "^2.0.1"
   }
 }
