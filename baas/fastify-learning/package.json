@@ -1,0 +1,19 @@
+{
+  "name": "@baas/fastify-learning",
+  "version": "1.0.0",
+  "description": "",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "start:01": "tsx src/01-hello-world/main.ts",
+    "start:02": "tsx src/02-plugin/main.ts",
+    "start:03": "tsx src/03-scope/main.ts",
+    "start:04": "tsx src/04-log/main.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}

@@ -8,3 +8,5 @@ packages:
   - '! **/test/**'
   - '! **/tests/**'
   - '! **/dist/**'
+allowBuilds:
+  esbuild: true
