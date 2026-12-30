@@ -1,6 +1,7 @@
 // baas/fastify-learning/src/06-json-schema-type-tool/routes/login.ts
 import { type FastifyPluginAsync, type FastifyRequest } from 'fastify';
 import { type Static, Type } from 'typebox';
+import errors from 'http-errors';
 
 const loginSchema = Type.Object({
   username: Type.String(),
@@ -16,7 +17,10 @@ const login: FastifyPluginAsync = async (fastify) => {
     { schema: { body: loginSchema } },
     async (req: FastifyRequest<{ Body: LoginSchema }>) => {
       const { username, password } = req.body;
-      return { username, password };
+      if (username != password) {
+        throw new errors.Unauthorized();
+      }
+      return { token: fastify.jwt.sign({ username }) };
     },
   );
 };

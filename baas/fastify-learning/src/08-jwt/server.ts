@@ -1,4 +1,5 @@
 import { fastify } from 'fastify';
+import { default as jwt } from '@fastify/jwt';
 
 function buildServer(): ReturnType<typeof fastify> {
   const server = fastify({
@@ -12,6 +13,10 @@ function buildServer(): ReturnType<typeof fastify> {
         },
       },
     },
+  });
+  // 注册插件
+  server.register(jwt, {
+    secret: 'mysecret',
   });
   server.log.info('Fastify 完成启动！');
   // 动态 import 注册路由插件 —— 注册controller的路由
