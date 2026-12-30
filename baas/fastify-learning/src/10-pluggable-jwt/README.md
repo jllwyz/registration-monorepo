@@ -1,87 +1,97 @@
-# 09-env:用 env-schema 收敛环境变量配置
+# 10-pluggable-jwt:把 JWT 鉴权抽成可插拔的 Fastify 插件
 
-在 `08-jwt` 的基础上,把硬编码的 `secret: 'mysecret'` 等配置抽到 `.env`,用 `env-schema` + TypeBox 做**带类型的环境变量校验**,让配置在**启动时**就完成 schema 校验、缺项即 fail-fast。
+在 `09-env` 的基础上,把 JWT 鉴权从 `server.ts` 中抽离为**独立的可插拔插件** `plugins/my-authenticate.ts`,用 `fastify-plugin` 打破封装边界,暴露全局 `fastify.authenticate` 装饰器。
 
 ## 改造要点
 
 | 变化 | 说明 |
 |---|---|
-| 新增 `config.ts` | 用 `Type.Object` 声明 `JWT_SECRET` / `LOG_LEVEL` / `PRETTY_PRINT`,经 `envSchema<Config>()` 校验后导出 |
-| `server.ts` 接收 `Config` | `buildServer(config)`,JWT `secret` 从 `config.JWT_SECRET` 读取;`LOG_LEVEL` / `PRETTY_PRINT` 控制日志 |
-| `main.ts` 注入配置 | `buildServer(config)` — 配置在**构造 server 前**加载 |
-| `.env` | 由 `.gitignore` 排除,本地维护(见下) |
+| 新增 `plugins/my-authenticate.ts` | 用 `fp()` 包装,内部注册 `@fastify/jwt`、`decorate('authenticate')`、`preHandler` 注入 `req.jwt` |
+| `server.ts` 不再直接注册 `jwt` | 改为 `server.register(import('./plugins/my-authenticate.js'), { JWT_SECRET })` |
+| 类型声明扩展 | `declare module 'fastify'` 为 `FastifyInstance` 增加 `authenticate`,为 `FastifyRequest` 增加 `jwt` |
+| 新增测试 | `authenticate.test.ts`(mock `req.jwtVerify` 验证两分支) + `startup.test.ts`(`server.ready()` 后 `server.jwt` 存在) |
 
-## 配置项
+## 插件设计
 
-| 变量 | 类型 | 默认 | 说明 |
-|---|---|---|---|
-| `JWT_SECRET` | `string` | — (必填) | JWT 签名密钥 |
-| `LOG_LEVEL` | `string` | `info` | pino 日志级别 |
-| `PRETTY_PRINT` | `boolean` | `true` | 是否启用 `pino-pretty` 美化 |
+### 对外暴露
+```ts
+interface AuthenticateOptions {
+  JWT_SECRET: string;
+}
 
-## `.env` 示例
-
-在 `baas/fastify-learning/src/09-env/` 下新建 `.env`(已被 `.gitignore` 忽略):
-
-```env
-JWT_SECRET=mysecret
-LOG_LEVEL=info
-PRETTY_PRINT=true
+type Authenticate = (req: FastifyRequest, res: FastifyReply) => Promise<void>;
 ```
+
+### 内部行为
+- `fastify.register(fastifyJwt, { secret: opts.JWT_SECRET, sign: { expiresIn: '10m' } })` — token 有效期 **10 分钟**
+- `fastify.decorate('authenticate', ...)` — 路由可用 `preHandler: fastify.authenticate` 做鉴权
+- `fastify.addHook('preHandler', ...)` — 把 `fastify.jwt` 注入到 `req.jwt`
+
+### 为什么用 `fastify-plugin`
+`fastify.register` 默认会创建**新的封装作用域**,内部的 `decorate` 只在该作用域可见。`fp()` 跳出封装,让 `authenticate` 装饰器在 `server` 顶层可见。
 
 ## 运行与测试
 
 ```sh
-# 启动服务
-pnpm --filter @baas/fastify-learning start:09
-
-# 跑测试
-pnpm --filter @baas/fastify-learning test:09
+pnpm --filter @baas/fastify-learning start:10   # 启动服务
+pnpm --filter @baas/fastify-learning test:10    # 跑测试
 ```
+
+## 测试覆盖
+
+| 文件 | 用例 |
+|---|---|
+| `test/startup.test.ts` | `server.ready()` 后 `server.jwt` 已定义(插件注册成功) |
+| `test/authenticate.test.ts` | mock `req.jwtVerify`:<br>· 失败 → `reply.send(error)`<br>· 成功 → 不调用 `send` |
+
+> 注:`authenticate.test.ts` 中 `buildServer` 必须是 `async`,因为 `register(import(...))` 是异步插件注册,需要 `await` 让插件生效后才能调用 `server.authenticate`。
 
 ## 关键实现
 
 ```ts
-// config.ts
-const schema = Type.Object(
-  {
-    JWT_SECRET: Type.String(),
-    LOG_LEVEL: Type.String({ default: 'info' }),
-    PRETTY_PRINT: Type.Boolean({ default: true }),
-  },
-  { additionalProperties: false }, // envSchema 用 AJV,TypeBox 冗余属性需关掉
-);
+// plugins/my-authenticate.ts
+const authenticate: FastifyPluginAsync<AuthenticateOptions> = async (fastify, opts) => {
+  fastify.register(fastifyJwt, {
+    secret: opts.JWT_SECRET,
+    sign: { expiresIn: '10m' },
+  });
 
-export default envSchema<Config>({
-  schema,
-  dotenv: { path: new URL('.env', import.meta.url).pathname },
-});
+  const authenticate = async (req, res) => {
+    try {
+      await req.jwtVerify();
+    } catch (err) {
+      res.send(err);
+    }
+  };
+
+  fastify.decorate('authenticate', authenticate);
+  fastify.addHook('preHandler', (req, rep, done) => {
+    req.jwt = fastify.jwt;
+    done();
+  });
+};
+
+export default fp(authenticate, { fastify: '5.x', name: 'my-authenticate' });
 ```
 
 ```ts
-// server.ts
-function buildServer(config: Config) {
-  const pino = config.PRETTY_PRINT
-    ? { transport: { target: 'pino-pretty', options: { translateTime: 'HH:MM:ss Z', ignore: 'pid,hostname' } } }
-    : {};
-  const opts = { ...config, logger: { level: config.LOG_LEVEL, ...pino } };
-  const server = fastify(opts);
-  server.register(jwt, { secret: opts.JWT_SECRET });
-  // ...
-}
+// server.ts — 注册插件
+server.register(import('./plugins/my-authenticate.js'), { JWT_SECRET: opts.JWT_SECRET });
 ```
 
 ## 踩坑提示
 
-- **TypeBox 冗余属性**:`Type.Object` 会带 `kind` / `required` 等元信息,AJV 会当作额外属性报错。用 `{ additionalProperties: false }`(或 `Type.Strict()`)关闭。
-- **`.env` 不入库**:`.gitignore` 已排除 `.env` / `.env.*`(`!.env.example` 例外),敏感值不要写进 git。
-- **配置必须前置**:`config.ts` 在 `import` 时就执行校验,缺失 `JWT_SECRET` 会直接抛错,不会等到请求进来。
+- **`fp()` 必须有**:没有 `fastify-plugin`,`fastify.authenticate` 在 `server` 顶层访问不到(封装作用域隔离)。
+- **`declare module 'fastify'`** 是 TypeScript 的模块增强,为 `FastifyInstance` / `FastifyRequest` 补类型;若删掉,`server.authenticate` / `req.jwt` 会报类型错误。
+- **插件注册是异步的**:`register(import(...))` 后需 `await server.ready()` 或让外层函数 `async` 才能使用装饰器。
+- **`authenticate` 的错误处理**:`res.send(err)` 会把错误交给 Fastify 的默认错误处理器,返回对应状态码(如 401)。
 
-## 与 08-jwt 的对照
+## 与 09-env 的对照
 
-| 08-jwt | 09-env |
+| 09-env | 10-pluggable-jwt |
 |---|---|
-| `secret: 'mysecret'` 硬编码 | `secret: opts.JWT_SECRET` 从 env 读取 |
-| logger 配置写死 | `LOG_LEVEL` / `PRETTY_PRINT` 可配置 |
-| `buildServer()` 无参 | `buildServer(config)` 显式传入 |
-| 测试无需加载配置 | `user.test.ts` 里 `import config from '../config.js'` 后注入 |
+| `server.ts` 直接 `register(jwt, ...)` | 抽到 `plugins/my-authenticate.ts`,`fp()` 包装 |
+| `secret` 由 `config.JWT_SECRET` 直传 | 通过插件 `opts.JWT_SECRET` 传入 |
+| 无 `authenticate` 装饰器 | `fastify.authenticate` 全局可用 |
+| token 无过期时间 | `sign: { expiresIn: '10m' }` |
+| 无启动/鉴权测试 | `startup.test.ts` + `authenticate.test.ts` |

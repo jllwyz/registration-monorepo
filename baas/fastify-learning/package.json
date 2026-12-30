@@ -14,7 +14,9 @@
     "start:08": "tsx src/08-jwt/main.ts",
     "test:08": "vitest src/08-jwt/test",
     "start:09": "tsx src/09-env/main.ts",
-    "test:09": "vitest src/09-env/test"
+    "test:09": "vitest src/09-env/test",
+    "start:10": "tsx src/10-pluggable-jwt/main.ts",
+    "test:10": "vitest src/10-pluggable-jwt/test"
   },
   "keywords": [],
   "author": "",

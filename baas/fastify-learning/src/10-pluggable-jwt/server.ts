@@ -1,7 +1,14 @@
 import { fastify } from 'fastify';
 import { default as jwt } from '@fastify/jwt';
 import type { Config } from './config.js';
+import { IsOptional } from 'typebox';
 
+// 使用 declare 关键字增加 Fastify 的全局变量
+declare module 'fastify' {
+  interface FastifyJWT {
+    user: { accountName: string };
+  }
+}
 function buildServer(config: Config): ReturnType<typeof fastify> {
   const pino = config.PRETTY_PRINT
     ? {
@@ -25,8 +32,8 @@ function buildServer(config: Config): ReturnType<typeof fastify> {
   const server = fastify(opts);
 
   // 注册插件
-  server.register(jwt, {
-    secret: opts.JWT_SECRET,
+  server.register(import('./plugins/my-authenticate.js'), {
+    JWT_SECRET: opts.JWT_SECRET,
   });
 
   server.log.info('Fastify 完成启动！');
