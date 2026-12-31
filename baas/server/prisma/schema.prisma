@@ -30,13 +30,15 @@ model User {
   publishActivities Activity[]
   // 参与的活动
   activityParticipant UsersOnActivities[]
-  createdAt       DateTime            @default(dbgenerated("CURRENT_TIMESTAMP")) @db.DateTime
-  updatedAt       DateTime            @default(dbgenerated("CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP")) @db.DateTime
+  createdAt       DateTime            @default(now()) @db.DateTime(0)
+  updatedAt       DateTime            @default(now()) @db.DateTime(0)
 }
 
 enum ActivityStatus {
   PREPARE
-  // 你可以按需补充其他状态：ONGOING, ENDED, CANCELLED
+  ONLINE
+  DONE
+  CANCELLED
 }
 
 enum FileType {
@@ -85,8 +87,8 @@ model Activity {
   // 活动参与人数上限
   maxParticipants     Int
   participantsCount   Int                 @default(0)
-  createdAt           DateTime            @default(dbgenerated("CURRENT_TIMESTAMP")) @db.DateTime
-  updatedAt           DateTime            @default(dbgenerated("CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP")) @db.DateTime
+  createdAt           DateTime            @default(now()) @db.DateTime(0)
+  updatedAt           DateTime            @default(now()) @db.DateTime(0)
 }
 
 model File {
@@ -96,8 +98,8 @@ model File {
   attributeType       FileAttributeType
   url                 String
   ActivityPosterFile  Activity?
-  createdAt           DateTime            @default(dbgenerated("CURRENT_TIMESTAMP")) @db.DateTime
-  updatedAt           DateTime            @default(dbgenerated("CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP")) @db.DateTime
+  createdAt           DateTime            @default(now()) @db.DateTime(0)
+  updatedAt           DateTime            @default(now()) @db.DateTime(0)
 }
 
 
@@ -107,8 +109,8 @@ model UsersOnActivities {
   userId      Int
   activity    Activity  @relation(fields: [activityId], references: [id])
   activityId  Int
-  createdAt   DateTime  @default(dbgenerated("CURRENT_TIMESTAMP")) @db.DateTime
-  updatedAt   DateTime  @default(dbgenerated("CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP")) @db.DateTime
+  createdAt   DateTime  @default(now()) @db.DateTime(0)
+  updatedAt   DateTime  @default(now()) @db.DateTime(0)
 
   @@unique([userId, activityId])
 }
