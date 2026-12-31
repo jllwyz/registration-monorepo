@@ -1,5 +1,4 @@
 import { fastify } from 'fastify';
-import { default as jwt } from '@fastify/jwt';
 import type { Config } from '../config.js';
 
 // 使用 declare 关键字增加 Fastify 的全局变量
@@ -40,6 +39,8 @@ function buildServer(config: Config): ReturnType<typeof fastify> {
   server.register(import('./routes/users.js'));
   server.register(import('./routes/user/index.js'));
   server.register(import('./routes/login.js'));
+  // 注册插件，并设置了前缀“/v1”。这样，所有的路由都会在“/v1”之后继续，如/v1/user/verification-code
+  server.register(import('./routes/user/verification-code/index.js'), { prefix: '/v1' });
 
   return server;
 }
