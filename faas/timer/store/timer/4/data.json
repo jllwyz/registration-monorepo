@@ -1,0 +1,1 @@
+{"receiveTime":"2026-12-31T15:02:46.069Z","triggerTime":"2027-01-31T16:00:00.569Z","event":{"type":"http","url":"http://localhost:3000/v1/activity/done","method":"POST","body":{"activityId":6},"headers":{"content-type":"application/json"}}}

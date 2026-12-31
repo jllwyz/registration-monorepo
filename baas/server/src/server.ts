@@ -48,6 +48,7 @@ function buildServer(config: Config): ReturnType<typeof fastify> {
   server.register(import('./routes/activity/done/index.js'), { prefix: '/v1' });
   server.register(import('./routes/activity/cancel/index.js'), { prefix: '/v1' });
   server.register(import('./routes/activity/join/index.js'), { prefix: '/v1' });
+  server.register(import('./routes/activities/index.js'), { prefix: '/v1' });
 
   return server;
 }

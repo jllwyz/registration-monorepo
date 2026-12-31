@@ -2,3 +2,4 @@
 export * from './activity.js';
 export * from './activity-id.js';
 export * from './join-activity.js';
+export * from './activities.js';
