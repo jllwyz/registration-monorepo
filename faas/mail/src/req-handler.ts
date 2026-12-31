@@ -20,7 +20,6 @@ export function handlerMaker(method: string, pathPattern: string) {
     let topic: keyof typeof templateDict;
     let args;
     let toMail;
-    console.log('req.headers', req.headers);
     if (
       req.headers.has('content-type') &&
       req.headers.get('content-type')?.startsWith('application/json') &&
@@ -30,6 +29,7 @@ export function handlerMaker(method: string, pathPattern: string) {
       topic = bodyJson.topic;
       args = bodyJson.args;
       toMail = bodyJson.toMail;
+      console.log(`toMail ${toMail} topic = ${topic}`);
     } else {
       return new Response(null, { status: Status.BadRequest });
     }
@@ -44,7 +44,7 @@ export function handlerMaker(method: string, pathPattern: string) {
       // 未找到对应的模板
       return new Response(null, { status: Status.NoContent });
     }
-
+    console.log(`args = ${JSON.stringify(args)}`);
     if (!templateInstance.isArgsValid(Object.keys(args))) {
       // 参数不合法
       return new Response(null, { status: Status.BadRequest });
@@ -53,6 +53,7 @@ export function handlerMaker(method: string, pathPattern: string) {
     const { subject, html } = templateInstance.render(args);
 
     try {
+      console.log('sendMail', html);
       await sendMail(toMail, subject, html);
     } catch (_e) {
       return new Response(null, { status: Status.InternalServerError });

@@ -1,0 +1,7 @@
+POST http://localhost:3000/v1/activity/join HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2NvdW50TmFtZSI6ImpsbHd5eiIsImlhdCI6MTc5ODcwNjQyNiwiZXhwIjoxNzk4NzkyODI2fQ.Jxj3guPaJlBG_EzwELemsI3WLWb6upTLn4cdMN5sqAI
+Content-Type: application/json
+
+{
+  "activityId": 2
+}

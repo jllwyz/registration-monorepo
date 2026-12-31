@@ -26,15 +26,22 @@ export async function redirect(ctx: Context) {
   // 只支持 JSON 格式的 body
   if (ctx.request.headers.get('content-type') === 'application/json' && ctx.request.hasBody) {
     const reqBody = await ctx.request.body.json();
-    if (reqBody.type !== 'json') {
-      ctx.response.status = Status.UnsupportedMediaType;
+    console.log(reqBody, typeof reqBody);
+    // TODO. 这里需要处理得更好一点
+    // if (reqBody.type !== 'json') {
+    //   ctx.response.status = Status.UnsupportedMediaType;
+    //   return;
+    // }
+    try {
+      res = await fetch(targetUrl, {
+        method: ctx.request.method,
+        headers: ctx.request.headers,
+        body: JSON.stringify(reqBody),
+      });
+    } catch (error) {
+      console.log(error);
       return;
     }
-    res = await fetch(targetUrl, {
-      method: ctx.request.method,
-      headers: ctx.request.headers,
-      body: JSON.stringify(await reqBody.value),
-    });
   } else {
     res = await fetch(targetUrl, {
       method: ctx.request.method,

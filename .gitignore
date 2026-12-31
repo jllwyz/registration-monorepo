@@ -159,3 +159,6 @@ vite.config.ts.timestamp-*
 # local agent
 .workbuddy/
 .pi/
+
+# user info
+baas/server/test/test.user_register.http

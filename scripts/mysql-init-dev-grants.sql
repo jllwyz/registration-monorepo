@@ -1,0 +1,24 @@
+-- MySQL dev 账号全局授权初始化脚本
+--
+-- 背景:baas/server 使用 Prisma migrate,`migrate dev` 会在同一 MySQL 服务器上
+-- 自动创建随机名影子库(prisma_migrate_shadow_db_*)重放全部迁移。镜像的
+-- MYSQL_USER 机制只授予目标库(enrollment.*)的 ALL PRIVILEGES,而影子库里
+-- 只有全局权限生效 —— 全局层缺 INDEX 会让迁移中的 CREATE INDEX 报
+-- 1142 (INDEX command denied),且真实库毫无异常,极难定位。
+--
+-- 用法一(容器已在运行,直接补授权):
+--   docker exec -i zjl-db mysql -uroot -p'<root口令>' < scripts/mysql-init-dev-grants.sql
+--   (root 口令见 zjl-db 容器的 MYSQL_ROOT_PASSWORD 环境变量,或 baas/server/.env)
+--
+-- 用法二(重建容器时固化):挂载到 MySQL 容器的 /docker-entrypoint-initdb.d/,
+--   数据目录为空的首次初始化会自动执行:
+--   docker run -d --name zjl-db -p 3307:3306 \
+--     -e MYSQL_ROOT_PASSWORD='<root口令>' \
+--     -e MYSQL_DATABASE=enrollment -e MYSQL_USER=dev -e MYSQL_PASSWORD='<dev口令>' \
+--     -v "$PWD/scripts/mysql-init-dev-grants.sql:/docker-entrypoint-initdb.d/10-dev-grants.sql" \
+--     mysql:latest
+--
+-- 说明:dev 账号本身由镜像 MYSQL_USER 机制创建(dev@%),这里只补全局权限;
+-- 授权集合与 2026-12-31 修复后的实际状态一致(CREATE/DROP/REFERENCES/INDEX/ALTER)。
+
+GRANT CREATE, DROP, REFERENCES, INDEX, ALTER ON *.* TO 'dev'@'%';

@@ -1,0 +1,7 @@
+POST http://localhost:3000/v1/activity/online HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2NvdW50TmFtZSI6Im5ldDAyNDEiLCJpYXQiOjE3OTg3Mjg4NzYsImV4cCI6MTc5ODgxNTI3Nn0.vbR5p7YMrpfIxyXQBlSDX5hOPomgU9c7iIQH6mjs4sw
+Content-Type: application/json
+
+{
+  "activityId": 6
+}

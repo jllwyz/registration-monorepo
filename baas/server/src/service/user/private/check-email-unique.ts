@@ -62,8 +62,10 @@ async function main() {
   // Fetch all users with their posts
   const allUsers = await prisma.user.findMany({});
   const allActivities = await prisma.activity.findMany({});
+  const allFiles = await prisma.file.findMany({});
   console.log('All users:', JSON.stringify(allUsers, null, 2));
   console.log('All allActivities:', JSON.stringify(allActivities, null, 2));
+  console.log('All files:', JSON.stringify(allFiles, null, 2));
 }
 
 main()
