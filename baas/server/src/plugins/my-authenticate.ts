@@ -32,7 +32,7 @@ const authenticate: FastifyPluginAsync<AuthenticateOptions> = async (fastify, op
   fastify.register(fastifyJwt, {
     secret: opts.JWT_SECRET,
     sign: {
-      expiresIn: '10m',
+      expiresIn: '1d',
     },
   });
 

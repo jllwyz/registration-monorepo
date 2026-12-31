@@ -1,7 +1,7 @@
 POST http://localhost:3000/v1/activity/online HTTP/1.1
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2NvdW50TmFtZSI6ImV4YW1wbGUxIiwiaWF0IjoxNzk4NzAzNjkxLCJleHAiOjE3OTg3MDQyOTF9.cw_D_nWMfPTXyiL2-16CGDZqeY7B6CT3ZH0cqmFwA1E
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2NvdW50TmFtZSI6ImpsbHd5eiIsImlhdCI6MTc5ODcwNjQyNiwiZXhwIjoxNzk4NzkyODI2fQ.Jxj3guPaJlBG_EzwELemsI3WLWb6upTLn4cdMN5sqAI
 Content-Type: application/json
 
 {
-  "activityId": 2
+  "activityId": 4
 }
