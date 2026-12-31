@@ -1,0 +1,15 @@
+{
+  "name": "@faas/mail",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "start": "deno run --allow-read --allow-net ./main.ts"
+  },
+  "dependencies": {
+    "lodash-es": "^4.18.1",
+    "nodemailer": "^11.4.1"
+  },
+  "devDependencies": {
+    "@types/lodash-es": "^4.17.12"
+  }
+}
