@@ -1,25 +1,37 @@
-// baas/fastify-learning/src/11-integration/routes/user/index.ts
-import { Type } from 'typebox';
 import type { FastifyPluginAsync } from 'fastify';
+import errors from 'http-errors';
+import { UserModel } from '@monorepo/model';
+import { UserService } from '../../service/index.js';
 
-const usersResSchema = Type.Object({ username: Type.String() });
-
-const users: FastifyPluginAsync = async (fastify) => {
-  fastify.get(
+const user: FastifyPluginAsync = async (fastify) => {
+  fastify.post<{
+    Body: UserModel.CreatedSchema;
+    Reply: UserModel.TokenSchema;
+  }>(
     '/user',
     {
-      onRequest: [fastify.authenticate],
       schema: {
+        body: UserModel.createdSchema,
         response: {
-          200: usersResSchema,
+          200: UserModel.tokenSchema,
         },
       },
     },
-    async (req) => {
-      req.log.info('user 路由被访问！');
-      return req.user;
+    async (req, rep) => {
+      try {
+        const accountName = req.body.accountName;
+        await UserService.create(req.body);
+        req.log.info('创建用户');
+        rep.status(200).send({ token: fastify.jwt.sign({ accountName }) });
+      } catch (e) {
+        req.log.error(e);
+        if (e instanceof Error) {
+          throw new errors.InternalServerError(e.message);
+        }
+        throw new errors.InternalServerError('未知错误');
+      }
     },
   );
 };
 
-export default users;
+export default user;
