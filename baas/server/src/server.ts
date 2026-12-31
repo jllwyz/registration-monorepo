@@ -43,7 +43,7 @@ function buildServer(config: Config): ReturnType<typeof fastify> {
   server.register(import('./routes/user/verification-code/index.js'), { prefix: '/v1' });
   server.register(import('./routes/user/index.js'), { prefix: '/v1' });
   server.register(import('./routes/login.js'), { prefix: '/v1' });
-
+  server.register(import('./routes/activity/publish/index.js'), { prefix: '/v1' });
   return server;
 }
 

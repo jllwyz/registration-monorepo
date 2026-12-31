@@ -1,0 +1,2 @@
+// baas/server/src/service/activity/index.ts
+export { publish } from './publish.js';

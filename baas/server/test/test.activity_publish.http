@@ -1,0 +1,19 @@
+// 发布活动测试
+POST http://localhost:3000/v1/activity/publish HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2NvdW50TmFtZSI6ImV4YW1wbGUxIiwiaWF0IjoxNzk4Njk5NTU0LCJleHAiOjE3OTg3MDAxNTR9.QsdkY2N4c15-jEK5_GyeT27uoBZnzec_xZHFKhKysI8
+content-type: application/json
+
+{
+  "poster": {
+    "url": "http://localhost:8080/s3/v1/m-logo.png",
+    "name": "poster.png",
+    "type": "IMAGE",
+    "attributeType": "POSTER"
+  },
+  "enrollmentStartTime": "2026-12-28 00:00:00",
+  "enrollmentEndTime": "2027-02-01 00:00:00",
+  "name": "测试发布活动",
+  "maxParticipants": 100,
+  "content": "活动内容",
+  "location": "活动地点"
+}
