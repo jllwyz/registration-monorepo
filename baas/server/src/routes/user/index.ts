@@ -32,6 +32,35 @@ const user: FastifyPluginAsync = async (fastify) => {
       }
     },
   );
+
+  fastify.get<{ Reply: UserModel.GetSchema }>(
+    '/user',
+    {
+      // TODO. 学习下这个
+      onRequest: [fastify.authenticate],
+      schema: {
+        response: {
+          200: UserModel.getSchema,
+        },
+      },
+    },
+    async (req, rep) => {
+      req.log.info('user 路由被访问！');
+      console.log(req.user);
+
+      try {
+        // token会被JWT插件转化为账户名，所以根据账户名到数据库中寻找用户信息即可
+        const userRes = await UserService.get(req.user.accountName);
+        rep.status(200).send(userRes);
+      } catch (e) {
+        req.log.error(e);
+        if (e instanceof Error) {
+          throw new errors.InternalServerError(e.message);
+        }
+        throw new errors.InternalServerError('未知错误');
+      }
+    },
+  );
 };
 
 export default user;

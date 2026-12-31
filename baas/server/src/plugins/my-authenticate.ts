@@ -20,6 +20,13 @@ declare module 'fastify' {
   }
 }
 
+// TODO. 之前为什么遗漏了这里？
+declare module '@fastify/jwt' {
+  interface FastifyJWT {
+    user: { accountName: string };
+  }
+}
+
 // 设置 token 过期时间为 10min
 const authenticate: FastifyPluginAsync<AuthenticateOptions> = async (fastify, opts) => {
   fastify.register(fastifyJwt, {

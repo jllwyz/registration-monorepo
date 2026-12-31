@@ -1,0 +1,4 @@
+// 登录获取 user 信息
+GET http://localhost:3000/v1/user HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2NvdW50TmFtZSI6ImV4YW1wbGUxIiwiaWF0IjoxNzk4NjkyNDIyLCJleHAiOjE3OTg2OTMwMjJ9.XRPK_fItA4Y_OdgupIjrWVzfH_iHJcltNVU_q8FoE3I
+content-type: application/json
